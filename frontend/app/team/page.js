@@ -1,5 +1,5 @@
 "use client";
-// team/page.js - the admin adds technicians and changes roles
+// team/page.js - the admin adds and deletes technicians
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { apiRequest } from "@/lib/api";
@@ -12,9 +12,9 @@ const EMPTY = { name: "", email: "", password: "" };
 export default function TeamPage() {
   const [users, setUsers] = useState([]);
   const [form, setForm] = useState(EMPTY);
-  const [me, setMe] = useState(null);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [confirmId, setConfirmId] = useState(""); // the technician waiting for a second click
   const router = useRouter();
 
   useEffect(() => {
@@ -23,7 +23,6 @@ export default function TeamPage() {
       router.push("/login");
       return;
     }
-    setMe(current);
     apiRequest("GET", "/users").then(setUsers).catch((err) => setError(err.message));
   }, [router]);
 
@@ -44,16 +43,20 @@ export default function TeamPage() {
       .catch((err) => setError(err.message));
   }
 
-  function changeRole(user, role) {
+  function deleteTechnician(user) {
     setError("");
     setMessage("");
-    apiRequest("PUT", `/users/${user._id}/role`, { role })
-      .then((updated) => {
-        setUsers((old) => old.map((item) => (item._id === updated._id ? updated : item)));
-        setMessage(`${updated.name} is now ${updated.role}`);
+    apiRequest("DELETE", `/users/${user._id}`)
+      .then((data) => {
+        setUsers((old) => old.filter((item) => item._id !== user._id));
+        setConfirmId("");
+        setMessage(data.released ? `${data.message}. ${data.released} unfinished job(s) are waiting to be assigned again` : data.message);
       })
       .catch((err) => setError(err.message));
   }
+
+  const technicians = users.filter((user) => user.role === "technician");
+  const others = users.filter((user) => user.role !== "technician");
 
   return (
     <>
@@ -71,23 +74,43 @@ export default function TeamPage() {
           </form>
         </div>
         <div className="col-lg-8">
+          <section className="panel table-responsive mb-3">
+            <h2>Technicians ({technicians.length})</h2>
+            {technicians.length === 0 ? <p className="hint">No technician yet. Add one with the form.</p> : (
+              <table className="ticket-table">
+                <thead><tr><th>Name</th><th>Email</th><th>Action</th></tr></thead>
+                <tbody>
+                  {technicians.map((user) => (
+                    <tr key={user._id}>
+                      <td data-label="Name">{user.name}</td>
+                      <td data-label="Email">{user.email}</td>
+                      <td data-label="Action">
+                        {confirmId === user._id ? (
+                          <span className="d-inline-flex gap-2">
+                            <Button small color="danger" text="Yes, delete" onClick={() => deleteTechnician(user)} />
+                            <Button small color="outline-secondary" text="Cancel" onClick={() => setConfirmId("")} />
+                          </span>
+                        ) : (
+                          <Button small color="outline-danger" text="Delete" onClick={() => setConfirmId(user._id)} />
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </section>
           <section className="panel table-responsive">
-            <h2>All accounts</h2>
+            <h2>Students and admins ({others.length})</h2>
+            <p className="hint">These accounts are not technicians. Only the form on this page creates a technician.</p>
             <table className="ticket-table">
               <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
               <tbody>
-                {users.map((user) => (
+                {others.map((user) => (
                   <tr key={user._id}>
                     <td data-label="Name">{user.name}</td>
                     <td data-label="Email">{user.email}</td>
-                    <td data-label="Role">
-                      <select className="form-select form-select-sm" aria-label={`Role of ${user.name}`} value={user.role}
-                        disabled={user._id === me?.id} onChange={(event) => changeRole(user, event.target.value)}>
-                        <option value="student">student</option>
-                        <option value="technician">technician</option>
-                        <option value="admin">admin</option>
-                      </select>
-                    </td>
+                    <td data-label="Role">{user.role}</td>
                   </tr>
                 ))}
               </tbody>
