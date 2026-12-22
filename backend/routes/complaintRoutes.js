@@ -2,6 +2,7 @@
 const express = require("express");
 const { protect, optionalUser, allow } = require("../middlewares/auth");
 const { autoPriority } = require("../middlewares/autoPriority");
+const { moderateComplaint, limitComplaints, moderateComment } = require("../middlewares/moderate");
 const c = require("../controllers/complaintController");
 
 const router = express.Router();
@@ -14,8 +15,8 @@ router.get("/track/:trackingId", optionalUser, c.trackComplaint);
 // logged in users
 router.get("/similar", protect, c.getSimilar);
 router.post("/suggest", protect, c.suggest);
-router.post("/", protect, autoPriority, c.createComplaint);
-router.post("/:id/comments", protect, c.addComment);
+router.post("/", protect, limitComplaints, moderateComplaint, autoPriority, c.createComplaint);
+router.post("/:id/comments", protect, moderateComment, c.addComment);
 router.put("/:id/support", protect, c.supportComplaint);
 router.put("/:id/rating", protect, c.rateComplaint);
 
