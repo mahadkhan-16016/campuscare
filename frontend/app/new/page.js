@@ -111,7 +111,6 @@ export default function NewComplaintPage() {
           <h1>New complaint</h1>
           <p className="hint">Describe the problem clearly. The system sets the priority and the deadline.</p>
           {fromQr && <div className="alert alert-success">The location was filled in from the room QR code.</div>}
-          {error && <div className="alert alert-danger" role="alert">{error}</div>}
 
           <form onSubmit={handleSubmit}>
             <Input label="Title" name="title" value={form.title} onChange={handleChange} maxLength={80}
@@ -129,6 +128,11 @@ export default function NewComplaintPage() {
               </div>
             </div>
             <PhotoPicker label="Photo of the problem" photo={photo} onChange={setPhoto} />
+            <p className="hint">
+              Community guidelines: report only campus maintenance problems. Abusive, hateful, romantic or unrelated
+              messages are rejected.
+            </p>
+            {error && <div className="alert alert-danger" role="alert">{error}</div>}
             <Button type="submit" text={sending ? "Sending..." : "Submit complaint"} disabled={sending} />
           </form>
         </div>
