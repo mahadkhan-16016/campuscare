@@ -7,7 +7,7 @@ const STATUSES = ["Submitted", "Assigned", "In Progress", "Resolved"];
 
 const complaintSchema = new mongoose.Schema(
   {
-    trackingId: { type: String, required: true, unique: true }, // e.g. CF-7K2M9Q
+    trackingId: { type: String, required: true, unique: true }, // e.g. CC-7K2M9Q
     title: { type: String, required: [true, "Title is required"], trim: true, maxlength: 80 },
     description: { type: String, required: [true, "Description is required"], trim: true, maxlength: 500 },
     category: { type: String, enum: CATEGORIES, required: [true, "Category is required"] },

@@ -45,7 +45,7 @@ export default function LoginPage() {
     <div className="login-screen">
       <section className="login-art">
         <div className="orb one" /><div className="orb two" /><div className="orb three" />
-        <Link href="/" className="brand"><span className="brand-mark">CF</span><span>Campus<b>Fix</b></span></Link>
+        <Link href="/" className="brand"><span className="brand-mark">CC</span><span>Campus<b>Care</b></span></Link>
         <h2>Your campus problems, fixed in one place.</h2>
         <ul>
           <li><Icon name="camera" /> Report with a photo</li>

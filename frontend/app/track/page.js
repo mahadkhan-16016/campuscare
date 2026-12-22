@@ -18,7 +18,7 @@ export default function TrackPage() {
     <div className="panel form-panel">
       <h1>Track a complaint</h1>
       <form onSubmit={handleSubmit}>
-        <Input label="Tracking ID" name="trackingId" value={trackingId} placeholder="CF-DEMO22"
+        <Input label="Tracking ID" name="trackingId" value={trackingId} placeholder="CC-DEMO22"
           onChange={(event) => setTrackingId(event.target.value)} />
         <Button type="submit" text="Track" />
       </form>

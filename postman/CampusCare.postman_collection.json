@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "CampusFix API",
+    "name": "CampusCare API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "Run folders 1 to 5 on freshly seeded data."
   },
@@ -280,7 +280,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/complaints/track/CF-DEMO22"
+            "url": "{{baseUrl}}/complaints/track/CC-DEMO22"
           }
         },
         {
@@ -299,7 +299,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/complaints/track/CF-XXXXXX"
+            "url": "{{baseUrl}}/complaints/track/CC-XXXXXX"
           }
         },
         {

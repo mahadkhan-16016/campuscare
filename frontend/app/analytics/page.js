@@ -79,7 +79,7 @@ export default function AnalyticsPage() {
       const csv = [head, ...rows].map((row) => row.map(cell).join(",")).join("\n");
       const link = document.createElement("a");
       link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-      link.download = "campusfix-report.csv";
+      link.download = "campuscare-report.csv";
       link.click();
       URL.revokeObjectURL(link.href);
     }).catch((err) => setError(err.message));

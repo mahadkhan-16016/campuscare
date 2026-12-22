@@ -1,6 +1,6 @@
 "use client";
 // track/[trackingId]/page.js - everything about one complaint
-// [trackingId] is a dynamic route: /track/CF-DEMO22 gives trackingId = "CF-DEMO22"
+// [trackingId] is a dynamic route: /track/CC-DEMO22 gives trackingId = "CC-DEMO22"
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";

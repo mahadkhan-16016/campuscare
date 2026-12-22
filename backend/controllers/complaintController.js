@@ -9,10 +9,10 @@ const { photoError } = require("../utils/photo");
 
 const LIGHT = "-photo -afterPhoto -comments"; // big or private fields are left out of lists
 
-// makes an id like CF-7K2M9Q (confusing letters such as O, 0, I and 1 are left out)
+// makes an id like CC-7K2M9Q (confusing letters such as O, 0, I and 1 are left out)
 function createTrackingId() {
   const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let id = "CF-";
+  let id = "CC-";
   for (let i = 0; i < 6; i++) id += letters[crypto.randomInt(letters.length)];
   return id;
 }

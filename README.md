@@ -1,4 +1,4 @@
-# CampusFix
+# CampusCare
 
 Smart Campus Complaint and Maintenance Management System.
 Built with Next.js, React, Bootstrap, Express and MongoDB.
@@ -60,8 +60,8 @@ that user's `role` to `admin` in Atlas Data Explorer.
 
 ## Documents
 
-- `docs/CampusFix_Documentation` explains the whole project, the setup and common problems
-- `docs/CampusFix_Presentation_Script` has the speech and likely questions
+- `docs/CampusCare_Documentation` explains the whole project, the setup and common problems
+- `docs/CampusCare_Presentation_Script` has the speech and likely questions
 - `postman/` has the API collection to import into Postman
 
 The settings are in `backend/.env`. Change `JWT_SECRET` before using this project on a real server.

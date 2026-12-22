@@ -12,14 +12,14 @@ const HOUR = 60 * 60 * 1000;
 
 // [trackingId, title, description, category, block, room, hoursAgo, status, supportCount]
 const samples = [
-  ["CF-DEMO22", "Sparks from the switch board", "Sparks come out when the lights are turned on.", "Electrical", "A", "Lab 1", 3, "Submitted", 1],
-  ["CF-DEMO23", "Water leak near the stairs", "Water is on the floor and students can slip.", "Plumbing", "A", "Admin Block", 30, "Assigned", 1],
-  ["CF-DEMO24", "Projector not working", "The projector does not turn on in lectures.", "Electrical", "B", "Classroom 3", 20, "In Progress", 0],
-  ["CF-DEMO25", "Slow wifi in library", "Pages take a very long time to open.", "Internet", "A", "Library", 10, "Submitted", 1],
-  ["CF-DEMO26", "Broken chairs", "Three chairs in the back row are broken.", "Furniture", "B", "Lab 3", 80, "Assigned", 0],
-  ["CF-DEMO27", "Dustbin is missing", "There is no dustbin in the corridor.", "Cleaning", "A", "Common Room", 60, "Submitted", 0],
-  ["CF-DEMO28", "Ceiling fan makes noise", "The fan is very loud during class.", "Electrical", "B", "Lab 4", 90, "Resolved", 1],
-  ["CF-DEMO29", "Tap handle replaced", "The tap handle was loose.", "Plumbing", "Hostel", "Washroom", 120, "Resolved", 0],
+  ["CC-DEMO22", "Sparks from the switch board", "Sparks come out when the lights are turned on.", "Electrical", "A", "Lab 1", 3, "Submitted", 1],
+  ["CC-DEMO23", "Water leak near the stairs", "Water is on the floor and students can slip.", "Plumbing", "A", "Admin Block", 30, "Assigned", 1],
+  ["CC-DEMO24", "Projector not working", "The projector does not turn on in lectures.", "Electrical", "B", "Classroom 3", 20, "In Progress", 0],
+  ["CC-DEMO25", "Slow wifi in library", "Pages take a very long time to open.", "Internet", "A", "Library", 10, "Submitted", 1],
+  ["CC-DEMO26", "Broken chairs", "Three chairs in the back row are broken.", "Furniture", "B", "Lab 3", 80, "Assigned", 0],
+  ["CC-DEMO27", "Dustbin is missing", "There is no dustbin in the corridor.", "Cleaning", "A", "Common Room", 60, "Submitted", 0],
+  ["CC-DEMO28", "Ceiling fan makes noise", "The fan is very loud during class.", "Electrical", "B", "Lab 4", 90, "Resolved", 1],
+  ["CC-DEMO29", "Tap handle replaced", "The tap handle was loose.", "Plumbing", "Hostel", "Washroom", 120, "Resolved", 0],
 ];
 
 function buildComplaint(row, ali, sara, worker) {
@@ -36,7 +36,7 @@ function buildComplaint(row, ali, sara, worker) {
     technician: reached > 0 ? worker._id : null,
     assignedTo: reached > 0 ? worker.name : "",
     resolvedAt: status === "Resolved" ? created + 3 * HOUR : null,
-    rating: trackingId === "CF-DEMO29" ? 5 : null,
+    rating: trackingId === "CC-DEMO29" ? 5 : null,
     priority: rule.priority,
     deadline: created + rule.hours * HOUR,
     createdBy: ali._id,

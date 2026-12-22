@@ -27,7 +27,7 @@ app.use(logger); // our custom middleware: prints and times every request
 
 // ---------- ROUTES ----------
 app.get("/", (req, res) => {
-  res.json({ message: "CampusFix API is running" });
+  res.json({ message: "CampusCare API is running" });
 });
 app.use("/api", requireDB); // every API route needs the database
 app.use("/api/auth", authRoutes);

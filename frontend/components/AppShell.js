@@ -81,8 +81,8 @@ export default function AppShell({ children }) {
     <div className="shell">
       <aside className={`sidebar ${open ? "open" : ""}`}>
         <Link href="/" className="brand">
-          <span className="brand-mark">CF</span>
-          <span>Campus<b>Fix</b><small>AU Kharian Campus</small></span>
+          <span className="brand-mark">CC</span>
+          <span>Campus<b>Care</b><small>AU Kharian Campus</small></span>
         </Link>
 
         <nav>

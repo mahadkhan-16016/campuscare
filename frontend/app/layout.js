@@ -5,7 +5,7 @@ import AppShell from "@/components/AppShell";
 import ApiInspector from "@/components/ApiInspector";
 
 export const metadata = {
-  title: "CampusFix - AU Kharian Campus",
+  title: "CampusCare - AU Kharian Campus",
   description: "Smart Campus Complaint and Maintenance Management System",
 };
 

@@ -1,7 +1,7 @@
 {
-  "name": "campusfix-backend",
+  "name": "campuscare-backend",
   "version": "1.0.0",
-  "description": "Express and MongoDB API for the CampusFix complaint system",
+  "description": "Express and MongoDB API for the CampusCare complaint system",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
