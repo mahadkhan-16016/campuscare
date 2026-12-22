@@ -13,6 +13,7 @@ import Button from "@/components/Button";
 import Comments from "@/components/Comments";
 import Countdown from "@/components/Countdown";
 import PhotoPicker from "@/components/PhotoPicker";
+import PhotoView from "@/components/PhotoView";
 import StarRating from "@/components/StarRating";
 import Timeline from "@/components/Timeline";
 
@@ -105,8 +106,8 @@ export default function TrackDetailPage() {
 
             {(complaint.photo || complaint.afterPhoto) && (
               <div className="photos">
-                {complaint.photo && <figure><img src={complaint.photo} alt="The problem" /><figcaption>Before</figcaption></figure>}
-                {complaint.afterPhoto && <figure><img src={complaint.afterPhoto} alt="After the repair" /><figcaption>After</figcaption></figure>}
+                {complaint.photo && <PhotoView src={complaint.photo} alt="The problem" caption="Before" />}
+                {complaint.afterPhoto && <PhotoView src={complaint.afterPhoto} alt="After the repair" caption="After" />}
               </div>
             )}
             {!user && <p className="hint">Log in to see photos and comments.</p>}
