@@ -6,6 +6,7 @@ const cors = require("cors");
 
 const { connectDB, requireDB } = require("./middlewares/database");
 const logger = require("./middlewares/logger");
+const { securityHeaders } = require("./middlewares/security");
 const { notFound, errorHandler } = require("./middlewares/errorHandler");
 const authRoutes = require("./routes/authRoutes");
 const complaintRoutes = require("./routes/complaintRoutes");
@@ -16,6 +17,9 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // ---------- MIDDLEWARES (they run from top to bottom for every request) ----------
+app.disable("x-powered-by"); // do not tell others which framework we use
+app.set("trust proxy", 1); // on Vercel the real visitor address comes through a proxy
+app.use(securityHeaders);
 app.use(
   cors({
     origin: (process.env.CLIENT_URL || "http://localhost:3000").split(","), // only our frontend is allowed
