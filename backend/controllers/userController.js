@@ -1,6 +1,7 @@
 // userController.js - the admin manages the team
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
+const Complaint = require("../models/Complaint");
 
 const SAFE_FIELDS = "name email role createdAt"; // the password hash is never sent
 
@@ -27,6 +28,29 @@ function createTechnician(req, res, next) {
     .catch(next);
 }
 
+// unfinished jobs of a removed technician go back to "Submitted", so the admin can assign them again
+function releaseJobs(technicianId) {
+  return Complaint.updateMany(
+    { technician: technicianId, status: { $ne: "Resolved" } },
+    {
+      $set: { status: "Submitted", technician: null, assignedTo: "" },
+      $push: { timeline: { status: "Submitted", note: "Technician removed, waiting to be assigned again" } },
+    }
+  );
+}
+
+// DELETE /api/users/:id - only the admin, and only technician accounts
+function deleteTechnician(req, res, next) {
+  User.findOne({ _id: req.params.id, role: "technician" })
+    .then((worker) => {
+      if (!worker) return res.status(404).json({ message: "Technician not found" });
+      return releaseJobs(worker._id).then((result) =>
+        worker.deleteOne().then(() => res.status(200).json({ message: `${worker.name} was deleted`, released: result.modifiedCount }))
+      );
+    })
+    .catch(next);
+}
+
 // PUT /api/users/:id/role
 function changeRole(req, res, next) {
   const { role } = req.body || {};
@@ -37,9 +61,10 @@ function changeRole(req, res, next) {
     .select(SAFE_FIELDS)
     .then((user) => {
       if (!user) return res.status(404).json({ message: "User not found" });
-      res.status(200).json(user);
+      const release = role === "technician" ? Promise.resolve() : releaseJobs(user._id);
+      return release.then(() => res.status(200).json(user));
     })
     .catch(next);
 }
 
-module.exports = { getUsers, createTechnician, changeRole };
+module.exports = { getUsers, createTechnician, deleteTechnician, changeRole };
